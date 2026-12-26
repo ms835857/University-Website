@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import { readDirectory } from '../directory';
 import '../styles/Home.css';
 
 export default function Home({ onGetStarted }) {
@@ -9,7 +9,7 @@ export default function Home({ onGetStarted }) {
 
   useEffect(() => {
     // FIX: Use the correct backend endpoint
-    axios.get('http://localhost:5000/api/home/announcements')
+    readDirectory('home/announcements')
       .then(res => {
         setAnnouncements(res.data);
         setLoading(false);  // FIX #1: Set loading false on success

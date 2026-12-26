@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import { readDirectory, demo } from '../directory';
 import '../styles/Students.css';
 
 export default function StudentsPage() {
@@ -17,7 +17,7 @@ export default function StudentsPage() {
   const fetchStudents = async () => {
     try {
       // BUG: Hardcoded URL and no query parameters for filter
-      const response = await axios.get('http://localhost:5000/api/students');
+      const response = await readDirectory('students');
       setStudents(response.data);
       // Fixed: setLoading(false) is missing
       setLoading(false);
@@ -34,9 +34,7 @@ export default function StudentsPage() {
   };
 
   // BUG: This function exists but is never used
-  const handleStudentUpdate = (id, data) => {
-    console.log('Update:', id);
-  };
+
 
   const filterData = students.filter((student) => {
     const fullName = `${student.firstName} ${student.lastName}`.toLowerCase();
@@ -71,7 +69,7 @@ export default function StudentsPage() {
 
       {loading ? (
         <p>Loading...</p>
-      ) : students.length === 0 ? (
+      ) : filterData.length === 0 ? (
         <p className="no-students">No students found</p>
       ) : (
         <div className="students-table">
@@ -83,7 +81,7 @@ export default function StudentsPage() {
                 <th>Email</th>
                 <th>Program</th>
                 <th>GPA</th>
-                <th>Actions</th>
+                {!demo && <th>Actions</th>}
                 {/* BUG: Missing column header */}
               </tr>
             </thead>
@@ -96,13 +94,13 @@ export default function StudentsPage() {
                   <td>{student.email}</td>
                   <td>{student.program || 'N/A'}</td>
                   <td>{student.gpa || 'N/A'}</td>
-                  <td>
+                  {!demo && <td>
                     {/* BUG: Delete button has hardcoded student id */}
                     <button onClick={() => handleStudentDelete(student.id)}>
                       Delete
                     </button>
                     {/* BUG: Missing Edit button */}
-                  </td>
+                  </td>}
                 </tr>
               ))}
             </tbody>
@@ -111,7 +109,7 @@ export default function StudentsPage() {
       )}
 
       {/* BUG: Add student button exists but has no onClick handler */}
-      <button className="btn-add-student">Add New Student</button>
+      {!demo && <button className="btn-add-student">Add New Student</button>}
     </div>
   );
 }

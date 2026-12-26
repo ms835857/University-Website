@@ -1,4 +1,5 @@
 import React from 'react';
+import { demo } from '../directory';
 import { Link } from 'react-router-dom';
 import '../styles/Layout.css';
 
@@ -15,8 +16,8 @@ export function Navigation() {
             <Link to="/" className="nav-link">Home</Link>
           </li>
           <li className="nav-item">
-            <Link to="/students" className="nav-links">Students</Link>
-            {/* BUG: Class name mismatch - nav-links instead of nav-link */}
+            <Link to="/students" className="nav-link">Students</Link>
+            {/* BUG: Class name mismatch - nav-link instead of nav-link */}
           </li>
           <li className="nav-item">
             <Link to="/courses" className="nav-link">Courses</Link>
@@ -24,7 +25,7 @@ export function Navigation() {
           {/* BUG: Missing admin link */}
           <li className="nav-item">
             {/* BUG: Login button is not functional */}
-            <button className="btn-login">Login</button>
+            {!demo && <button className="btn-login">Login</button>}
           </li>
         </ul>
       </div>
@@ -37,13 +38,8 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="footer-container">
-        <p>{/* BUG: Missing copyright year calculation */}</p>
-        <div className="footer-links">
-          {/* BUG: Links don't go anywhere */}
-          <a href="">About</a>
-          <a href="">Contact</a>
-          <a href="">Privacy</a>
-        </div>
+        <p>UniHub · University directory</p>
+        <Link to="/">Home</Link>
       </div>
     </footer>
   );
