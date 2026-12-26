@@ -17,3 +17,7 @@ Open Courses and Students with fictional data. Check for failed requests. The ro
 Keep upstream authorship and the existing license. Use fictional student records.
 
 [Recorded checks](../PROJECT_STATUS.md)
+
+## Static demo
+
+In `frontend`, run `npm ci` and then `PUBLIC_URL=/University-Website REACT_APP_DEMO=true npm run build`. The Pages build uses hash navigation and fictional records from `src/directory.js`. It does not require an API or support writes. Local development without the demo flag uses the existing API.

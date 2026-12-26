@@ -69,3 +69,16 @@ th, td {
 @media (max-width: 768px) {
   /* BUG: Media query is empty - mobile styles missing */
 }
+
+.demo-note { text-align: center; background: #e6f3ff; color: #193758; padding: 0.8rem; }
+.app .nav-container, .app .controls, .app .nav-menu { flex-wrap: wrap; gap: 1rem; align-items: center; }
+.app .students-table { overflow-x: auto; }
+.app .footer a { color: inherit; }
+@media (max-width: 600px) {
+  .app .course-grid, .app .features-grid { grid-template-columns: minmax(0,1fr); }
+  .app .nav-container { justify-content: center; }
+  .app .nav-menu { gap: .5rem; justify-content: center; }
+  .app .nav-link { padding: .25rem; }
+  .app .hero h1 { font-size: 2rem; }
+  .app .search-input { min-width: 0; max-width: 100%; }
+}

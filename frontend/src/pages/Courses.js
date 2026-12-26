@@ -1,16 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import { readDirectory, demo } from '../directory';
 import '../styles/Courses.css';
 
 export default function CoursesPage() {
   const [courses, setCourses] = useState([]);
-  // BUG: selectedCourse exists but nothing uses it
-  const [selectedCourse, setSelectedCourse] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     // BUG: No error handling
-    axios.get('http://localhost:5000/api/courses')
+    readDirectory('courses')
       .then(res => {
         setCourses(res.data);
         setLoading(false);
@@ -26,9 +24,7 @@ export default function CoursesPage() {
   };
 
   // BUG: Missing logic for unenroll
-  const unenrollCourse = (courseId) => {
-    // Not implemented
-  };
+
 
   if (loading) {
     return <div>Loading courses...</div>;
@@ -65,13 +61,13 @@ export default function CoursesPage() {
                   <strong>Capacity:</strong> {course.capacity}
                 </p>
                 
-                <div className="course-actions">
+                {!demo && <div className="course-actions">
                   {/* BUG: Button onClick handler references undefined variable */}
                   <button onClick={() => enrollCourse(course.id)}>
                     Enroll
                   </button>
                   {/* BUG: Missing unenroll button */}
-                </div>
+                </div>}
               </div>
             ))}
           </div>
