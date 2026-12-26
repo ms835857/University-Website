@@ -1,0 +1,11 @@
+{
+  "files": {
+    "main.css": "/University-Website/static/css/main.0c8a535d.css",
+    "main.js": "/University-Website/static/js/main.49759a68.js",
+    "index.html": "/University-Website/index.html"
+  },
+  "entrypoints": [
+    "static/css/main.0c8a535d.css",
+    "static/js/main.49759a68.js"
+  ]
+}
